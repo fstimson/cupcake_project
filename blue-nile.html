@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Nile - Business Intelligence Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .logo {
+            width: 200px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: #1e293b;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #64748b;
+            font-weight: 300;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .card-description {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .card-content {
+            padding: 30px;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .metric:last-child {
+            border-bottom: none;
+        }
+
+        .metric-label {
+            font-size: 0.95rem;
+            color: #64748b;
+        }
+
+        .metric-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-active { background-color: #22c55e; }
+        .status-warning { background-color: #f59e0b; }
+        .status-inactive { background-color: #ef4444; }
+
+        .insights-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #1e293b;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .insight-item {
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .insight-title {
+            font-weight: 500;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .insight-text {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .footer {
+            text-center;
+            padding: 40px 0;
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2rem;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">BLUE NILE</h1>
+            <p class="subtitle">Business Intelligence Portal</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3 class="card-title">Sales Performance</h3>
+                    <p class="card-description">Current month metrics</p>
+                </div>
+                <div class="card-content">
+                    <div class="metric">
+                        <span class="metric-label">Total Revenue</span>
+                        <span class="metric-value">$1,247,500</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Units Sold</span>
+                        <span class="metric-value">8,432</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Conversion Rate</span>
+                        <span class="metric-value">3.2%</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Avg. Order Value</span>
+                        <span class="metric-value">$2,890</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3 class="card-title">Inventory Status</h3>
+                    <p class="card-description">Real-time stock levels</p>
+                </div>
+                <div class="card-content">
+                    <div class="metric">
+                        <span class="metric-label">
+                            <span class="status-indicator status-active"></span>
+                            Diamond Rings
+                        </span>
+                        <span class="metric-value">1,248</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">
+                            <span class="status-indicator status-active"></span>
+                            Engagement Rings
+                        </span>
+                        <span class="metric-value">892</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">
+                            <span class="status-indicator status-warning"></span>
+                            Wedding Bands
+                        </span>
+                        <span class="metric-value">156</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">
+                            <span class="status-indicator status-inactive"></span>
+                            Earrings
+                        </span>
+                        <span class="metric-value">23</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3 class="card-title">Customer Analytics</h3>
+                    <p class="card-description">Engagement insights</p>
+                </div>
+                <div class="card-content">
+                    <div class="metric">
+                        <span class="metric-label">Active Customers</span>
+                        <span class="metric-value">24,567</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">New Acquisitions</span>
+                        <span class="metric-value">1,891</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Retention Rate</span>
+                        <span class="metric-value">87.4%</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Lifetime Value</span>
+                        <span class="metric-value">$8,240</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3 class="card-title">Market Intelligence</h3>
+                    <p class="card-description">Competitive positioning</p>
+                </div>
+                <div class="card-content">
+                    <div class="metric">
+                        <span class="metric-label">Market Share</span>
+                        <span class="metric-value">12.3%</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Price Index</span>
+                        <span class="metric-value">+5.2%</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Brand Sentiment</span>
+                        <span class="metric-value">94.1%</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Growth Rate</span>
+                        <span class="metric-value">+18.7%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="insights-section">
+            <h2 class="section-title">Key Insights</h2>
+            
+            <div class="insight-item">
+                <div class="insight-title">Diamond Category Performance</div>
+                <div class="insight-text">
+                    Round brilliant cut diamonds continue to outperform other cuts by 23%, with 1-2 carat stones showing the highest demand. 
+                    Price optimization in this segment could yield an additional 8% margin improvement.
+                </div>
+            </div>
+
+            <div class="insight-item">
+                <div class="insight-title">Seasonal Trend Analysis</div>
+                <div class="insight-text">
+                    Engagement ring sales are tracking 15% above last year's Q4 performance. 
+                    Holiday marketing campaigns are driving strong conversion in the $5,000-$15,000 price range.
+                </div>
+            </div>
+
+            <div class="insight-item">
+                <div class="insight-title">Customer Journey Optimization</div>
+                <div class="insight-text">
+                    Virtual try-on technology has increased conversion rates by 31% for users who engage with the feature. 
+                    Expanding this capability to more product categories is recommended.
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 Blue Nile Business Intelligence Portal • Powered by THE STIMSON</p>
+        </div>
+    </div>
+</body>
+</html>
