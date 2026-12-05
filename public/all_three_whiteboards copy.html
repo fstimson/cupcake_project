@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Interview Whiteboards</title>
+    <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+
+    body {
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Brush Script MT', cursive;
+    background: #2c2c2c;
+    overflow-x: hidden;
+    }
+
+    .whiteboard-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    perspective: 1500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    }
+
+    .whiteboard {
+    position: absolute;
+    width: 1800px;
+    height: 900px;
+    background: #ffff;
+    border: 15px solid #8B4513;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    padding: 12px 12px 8px 12px;
+    overflow: visible;
+    transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out;
+    transform-style: preserve-3d;
+    transform-origin: center center;
+    }
+
+    .whiteboard::after {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    left: -15px;
+    right: -15px;
+    height: 50px;
+    background:
+    linear-gradient(135deg, transparent 10px, #8B4513 10px) top left,
+    linear-gradient(225deg, transparent 10px, #8B4513 10px) top right,
+    linear-gradient(to bottom, #8B4513 0%, #6D4C41 30%, #5D4037 70%, #4E342E 100%);
+    background-size: 51% 51%, 51% 51%, 100% 100%;
+    background-repeat: no-repeat;
+    border-radius: 0 0 8px 8px;
+    box-shadow:
+    0 6px 15px rgba(0,0,0,0.4),
+    inset 0 3px 6px rgba(255,255,255,0.15),
+    inset 0 -3px 6px rgba(0,0,0,0.3),
+    inset 3px 0 8px rgba(0,0,0,0.2),
+    inset -3px 0 8px rgba(0,0,0,0.2);
+    }
+
+    .chalkboard-handle {
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 25px;
+    background: linear-gradient(to bottom, #B8860B 0%, #8B6508 50%, #B8860B 100%);
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.5), inset 0 2px 3px rgba(255,255,255,0.3), inset 0 -2px 3px rgba(0,0,0,0.4);
+    z-index: 10;
+    }
+
+    .chalkboard-handle::before,
+    .chalkboard-handle::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: radial-gradient(circle, #555 30%, #333 60%, #000 100%);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.6), 0 1px 2px rgba(255,255,255,0.2);
+    }
+
+    .chalkboard-handle::before {
+    left: 10px;
+    }
+
+    .chalkboard-handle::after {
+    right: 10px;
+    }
+
+    .metal-plate {
+    position: absolute;
+    bottom: -28px;
+    width: 140px;
+    height: 38px;
+    background: linear-gradient(to bottom, #9E9E9E 0%, #757575 50%, #616161 100%);
+    border-radius: 4px;
+    box-shadow:
+    0 3px 8px rgba(0,0,0,0.4),
+    inset 0 1px 2px rgba(255,255,255,0.4),
+    inset 0 -1px 2px rgba(0,0,0,0.3);
+    z-index: 15;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    color: #000;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    }
+
+    .metal-plate:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+    box-shadow:
+    0 5px 12px rgba(0,0,0,0.5),
+    inset 0 1px 2px rgba(255,255,255,0.5),
+    inset 0 -1px 2px rgba(0,0,0,0.3);
+    }
+
+    .metal-plate-center:hover {
+    transform: translateX(-50%) translateY(-2px);
+    }
+
+    .metal-plate::before,
+    .metal-plate::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: radial-gradient(circle, #444 30%, #222 70%, #000 100%);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.8), 0 1px 1px rgba(255,255,255,0.3);
+    }
+
+    .metal-plate::before {
+    left: 8px;
+    }
+
+    .metal-plate::after {
+    right: 8px;
+    }
+
+    .metal-plate-left {
+    left: 15%;
+    }
+
+    .metal-plate-center {
+    left: 50%;
+    transform: translateX(-50%);
+    }
+
+    .metal-plate-right {
+    right: 15%;
+    }
+    
+    @media screen {
+    .whiteboard {
+    transform: scale(calc(min(100vw / 1830px, 100vh / 930px)));
+    }
+    
+    .whiteboard.active {
+    transform: scale(calc(min(100vw / 1830px, 100vh / 930px))) rotateY(0deg);
+    opacity: 1;
+    z-index: 10;
+    }
+
+    .whiteboard.slide-left {
+    transform: scale(calc(min(100vw / 1830px, 100vh / 930px))) translateX(-100%) rotateY(-20deg);
+    opacity: 0;
+    z-index: 1;
+    }
+
+    .whiteboard.slide-right {
+    transform: scale(calc(min(100vw / 1830px, 100vh / 930px))) translateX(100%) rotateY(20deg);
+    opacity: 0;
+    z-index: 1;
+    }
+    }
+
+    .board-header {
+    font-family: 'Marker Felt', 'Comic Sans MS', 'Chalkboard SE', fantasy;
+    font-size: 24.2px;
+    text-align: center;
+    margin-bottom: 4px;
+    color: #000;
+    text-decoration: underline;
+    text-decoration-color: #000;
+    text-decoration-thickness: 2px;
+    font-weight: bold;
+    }
+
+    .board-subtitle {
+    font-family: 'Comic Sans MS', 'Chalkboard SE', Arial, sans-serif;
+    font-size: 16.8px;
+    text-align: center;
+    margin-bottom: 8px;
+    color: #333;
+    font-style: normal;
+    }
+
+    .section {
+    margin-bottom: 5px;
+    }
+
+    .section-title {
+    font-family: 'Marker Felt', 'Comic Sans MS', 'Chalkboard SE', fantasy;
+    font-size: 18px;
+    margin-bottom: 6px;
+    color: #000;
+    font-weight: bold;
+    }
+
+    .dept-header {
+    font-family: 'Marker Felt', 'Comic Sans MS', fantasy;
+    font-size: 15px;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 5px;
+    text-align: center;
+    }
+
+    .dept-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    }
+
+    .divider {
+    border-top: 2px solid #000;
+    margin: 4px 0;
+    }
+
+    .post-it-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+    justify-content: space-around;
+    }
+
+    .post-it {
+    background: #feff9c;
+    padding: 8px;
+    width: 190px;
+    min-height: 100px;
+    box-shadow: 3px 3px 10px rgba(0,0,0,0.2);
+    transform: rotate(-1deg);
+    position: relative;
+    border-radius: 2px;
+    font-size: 11px;
+    line-height: 1.3;
+    }
+
+    .post-it::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 15px;
+    background: rgba(0,0,0,0.05);
+    border-radius: 2px;
+    }
+
+    .post-it:nth-child(even) {
+    transform: rotate(1deg);
+    }
+
+    .post-it:nth-child(3n) {
+    transform: rotate(-2deg);
+    }
+
+    .post-it.yellow { background: #feff9c; }
+    .post-it.blue { background: #7afcff; }
+    .post-it.pink { background: #ff7eb9; }
+    .post-it.green { background: #aaffc3; }
+    .post-it.orange { background: #ffc397; }
+    .post-it.purple { background: #d5aaff; }
+
+    .plan-icon {
+    font-size: 16px;
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    }
+
+    .hub-container {
+    position: relative;
+    margin: 3px auto;
+    max-width: 100%;
+    height: 410px;
+    margin-left: 96px;
+    }
+
+    .dept-post-top {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    }
+
+    .dept-post-right {
+    position: absolute;
+    top: 50%;
+    right: 24%;
+    transform: translateY(-50%);
+    z-index: 10;
+    }
+
+    .dept-post-bottom {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    }
+
+    .dept-post-left {
+    position: absolute;
+    top: 50%;
+    left: 25%;
+    transform: translateY(-50%);
+    z-index: 10;
+    }
+
+    .arrow-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+    }
+
+    .post-it-title {
+    font-family: 'Marker Felt', 'Comic Sans MS', fantasy;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: #000;
+    font-weight: bold;
+    }
+
+    .post-it ul {
+    list-style: none;
+    padding-left: 0;
+    }
+
+    .post-it li {
+    margin-bottom: 4px;
+    padding-left: 10px;
+    position: relative;
+    }
+
+    .post-it li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 11px;
+    line-height: 1.3;
+    }
+
+    .color-red { color: #d32f2f; }
+    .color-blue { color: #1976d2; }
+    .color-green { color: #388e3c; }
+    .color-purple { color: #7b1fa2; }
+    .color-orange { color: #f57c00; }
+
+
+    .attachment-link {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 6px 12px;
+    background: #fff;
+    border: 2px dashed #666;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #333;
+    font-family: 'Bradley Hand', 'Comic Sans MS', cursive;
+    font-size: 13px;
+    transition: all 0.3s;
+    }
+
+    .attachment-link:hover {
+    background: #f0f0f0;
+    border-color: #000;
+    }
+
+    .results-box {
+    background: #fff;
+    border: 2px solid #2196F3;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 8px;
+    box-shadow: 3px 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .results-box h3 {
+    font-family: 'Marker Felt', 'Comic Sans MS', fantasy;
+    font-size: 16px;
+    color: #2196F3;
+    margin-bottom: 6px;
+    font-weight: bold;
+    }
+
+    .results-item {
+    font-size: 12px;
+    margin: 4px 0;
+    line-height: 1.3;
+    }
+
+    .arrow-right {
+    display: inline-block;
+    color: #f57c00;
+    font-size: 14px;
+    font-weight: bold;
+    }
+
+    .doc-link {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px;
+    background: #f5f5f5;
+    border: 2px dashed #666;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    z-index: 20;
+    }
+
+    .doc-link:hover {
+    background: #e8e8e8;
+    border-color: #000;
+    transform: scale(1.05);
+    }
+
+    .doc-link-icon {
+    color: #666;
+    font-size: 24px;
+    margin-bottom: 5px;
+    }
+
+    .doc-link-text {
+    color: #666;
+    font-size: 11px;
+    font-weight: bold;
+    text-align: center;
+    }
+
+    .doc-link-subtext {
+    color: #999;
+    font-size: 9px;
+    }
+    </style>
+<script async src="https://bolt.new/badge.js?s=ea68fc1c-af16-43e0-a5a3-c37272bc3bd0"></script></head>
+<body>
+    <div class="whiteboard-container">
+    <!-- Board 1: Inventory Optimization -->
+    <div class="whiteboard active" id="board1">
+    <div class="metal-plate metal-plate-left" onclick="showBoard(1)">Inventory</div>
+    <div class="metal-plate metal-plate-center" onclick="showBoard(2)">Planning</div>
+    <div class="metal-plate metal-plate-right" onclick="showBoard(3)">Executive</div>
+    <div class="chalkboard-handle"></div>
+    <div class="board-header">Inventory Optimization via Communication</div>
+    <div class="board-subtitle">Dermasil: 25% revenue | 20M → 50M units | 6 SKUs @ $1</div>
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+    <div class="section-title color-red">BEFORE - No Communication</div>
+    <div class="color-red" style="font-size: 15px; font-weight: bold;">→ Program expansion at risk</div>
+    </div>
+    
+    <div class="divider"></div>
+    
+    <div class="section">
+    <div class="post-it-container">
+    <div class="dept-item">
+    <div class="dept-header color-orange">PACKAGING VENDOR</div>
+    <div class="post-it yellow">
+    <ul>
+    <li class="color-red">No POs sent</li>
+    <li class="color-red">3-week shortages halted production</li>
+    <li class="color-red">Reactive procurement</li>
+    </ul>
+    </div>
+    </div>
+    
+    <div class="dept-item">
+    <div class="dept-header color-blue">FACTORY</div>
+    <div class="post-it blue">
+    <ul>
+    <li class="color-red">Produces without demand data</li>
+    <li class="color-red">Wrong packaging received</li>
+    <li class="color-red">Orders exceed production capacity</li>
+    <li class="color-red">Which order to prioritize?</li>
+    </ul>
+    </div>
+    </div>
+    
+    <div class="dept-item">
+    <div class="dept-header" style="color: #f57c00;">WAREHOUSE</div>
+    <div class="post-it orange">
+    <ul>
+    <li class="color-red">10 days actual / 2-day ship window</li>
+    <li class="color-red">Calls for pickup / orders not ready</li>
+    <li class="color-red">Can't support 1M+/week</li>
+    </ul>
+    </div>
+    </div>
+    
+    <div class="dept-item">
+    <div class="dept-header color-green">PLANNING</div>
+    <div class="post-it green">
+    <span class="plan-icon">📋</span>
+    <ul>
+    <li class="color-red">Plans not shared by others</li>
+    <li class="color-red">Plans received in wrong format</li>
+    <li class="color-red">100% fill rate / excess inventory</li>
+    </ul>
+    </div>
+    </div>
+    </div>
+    </div>
+
+    <div class="divider" style="margin-top: 8px; margin-bottom: 0;"></div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin: 4px 0; position: absolute; z-index: 10;">
+    <div class="section-title color-green">AFTER - Integrated Network</div>
+    </div>
+
+    <div class="section" style="margin-top: 4px;">
+    <div class="hub-container">
+    <!-- Large outer circle - behind everything -->
+    <img src="https://cdn.abacus.ai/images/9521b05f-e2a6-49a0-9787-04e6822269d0.png" alt="Integrated Network" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 430px; height: 430px; z-index: 0;">
+
+    <!-- Post-its positioned around circle -->
+    <div class="dept-post-top">
+    <div class="dept-item">
+    <div class="dept-header color-orange">PACKAGING VENDOR</div>
+    <div class="post-it yellow">
+    <span class="plan-icon">📋</span>
+    <ul>
+    <li class="color-green">Sync'd procurement to production</li>
+    <li class="color-green">3-month rolling + weekly confirm</li>
+    <li class="color-green">Zero shortage delays</li>
+    </ul>
+    </div>
+    </div>
+    </div>
+    
+    <div class="dept-post-right" style="transform: translateY(-50%) translateX(-25%);">
+    <div class="dept-item">
+    <div class="dept-header color-blue">FACTORY</div>
+    <div class="post-it blue">
+    <span class="plan-icon">📋</span>
+    <ul>
+    <li class="color-green">Min/max thresholds by SKU</li>
+    <li class="color-green">Container optimization: -7% freight</li>
+    <li class="color-green">3-6 month production plans shared</li>
+    <li class="color-green">Validated output reporting</li>
+    </ul>
+    </div>
+    </div>
+    </div>
+    
+    <div class="dept-post-bottom" style="transform: translateX(-50%) translateY(-25%);">
+    <div class="dept-item">
+    <div class="dept-header" style="color: #f57c00;">WAREHOUSE</div>
+    <div class="post-it orange">
+    <span class="plan-icon">📋</span>
+    <ul>
+    <li class="color-green">Flow rack for velocity zones</li>
+    <li class="color-green">Orders ready in 2 days</li>
+    <li class="color-green">1M+/week protocols</li>
+    </ul>
+    </div>
+    </div>
+    </div>
+    
+    <div class="dept-post-left" style="transform: translateY(-50%) translateX(30%);">
+    <div class="dept-item">
+    <div class="dept-header color-green">PLANNING</div>
+    <div class="post-it green">
+    <span class="plan-icon">📋</span>
+    <ul>
+    <li class="color-green">Order cycle adjustments</li>
+    <li class="color-green">Collaborating with customer on warehouse orders</li>
+    <li class="color-green">6 weeks supply / 125K units reduced</li>
+    </ul>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    
+    <div class="divider"></div>
+    
+    <div style="display: flex; gap: 15px; align-items: stretch;">
+    <!-- RESULTS box with bullets, arrow, and text all inside -->
+    <div class="results-box" style="flex: 0 0 68%; max-width: 68%; padding: 8px 12px; margin: 0; display: flex; flex-direction: column;">
+    <h3 style="margin: 0 0 2px 0;">RESULTS</h3>
+    <div style="display: flex; align-items: flex-start; gap: 12px;">
+    <!-- Bullet points on the left -->
+    <div style="flex: 0 0 auto;">
+    <div class="results-item color-blue">• Transformed a distressed program into a scalable growth business.</div>
+    <div class="results-item color-blue">• Delivered 50 million units target one qtr early in 2023</div>
+    <div class="results-item color-blue">• Unified all partners into a single high-performance supply network.</div>
+    <div class="results-item color-blue">• Reduced inventory from nine to six W.O.S freeing 1.7 million units</div>
+    <div class="results-item color-blue">• Surpassed one million units shipped within a single week</div>
+    </div>
+
+    <!-- Arrow at the end -->
+    <div style="flex: 0 0 auto; margin-top: 2px;">
+    <svg width="45" height="105" viewBox="0 0 45 105" style="display: block;">
+    <polygon points="5,6 5,99 38,52.5" fill="#333" stroke="#333" stroke-width="2"/>
+    </svg>
+    </div>
+
+    <!-- "Siloed → Integrated" text on the right -->
+    <div style="flex: 0 0 auto; font-size: 14px; font-weight: bold; white-space: nowrap; margin-top: 44px;">
+    Siloed → Integrated
+    </div>
+    </div>
+    </div>
+
+    <!-- Document placeholder on the right - clickable, same height -->
+    <div style="flex: 1; display: flex; gap: 10px;">
+    <div onclick="openDocViewer('/Inventory & Replenishment Optimization.docx')" style="background: #f5f5f5; padding: 12px; border: 2px dashed #666; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: background 0.3s; flex: 1; gap: 8px;" onmouseover="this.style.background='#e8e8e8'" onmouseout="this.style.background='#f5f5f5'">
+    <img src="/microsoft-word-logo-microsoft-icon-art-free-vector.png" alt="Word" style="width: 60px; height: 60px;">
+    <div style="color: #333; font-size: 13px; font-weight: bold; text-align: center;">Preview Word Doc</div>
+    </div>
+    <a href="/Inventory & Replenishment Optimization.docx" download style="background: #f5f5f5; padding: 12px; border: 2px dashed #666; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: background 0.3s; flex: 1; gap: 8px; text-decoration: none;" onmouseover="this.style.background='#e8e8e8'" onmouseout="this.style.background='#f5f5f5'">
+    <img src="/microsoft-word-logo-microsoft-icon-art-free-vector.png" alt="Word" style="width: 60px; height: 60px;">
+    <div style="color: #333; font-size: 13px; font-weight: bold; text-align: center;">Download Word Doc</div>
+    </a>
+    </div>
+    </div>
+    </div>
+
+    <!-- Board 2: Planning Maturity -->
+    <div class="whiteboard slide-right" id="board2">
+    <div class="metal-plate metal-plate-left" onclick="showBoard(1)">Inventory</div>
+    <div class="metal-plate metal-plate-center" onclick="showBoard(2)">Planning</div>
+    <div class="metal-plate metal-plate-right" onclick="showBoard(3)">Executive</div>
+    <div class="chalkboard-handle"></div>
+    <div class="board-header">Shaping & Elevating Planning Maturity</div>
+    <div class="board-subtitle">Travel Collection: 5 titles (2020) → 53 titles | 40% unit velocity</div>
+
+    <div class="divider"></div>
+
+    <!-- Product Lifecycle -->
+    <div class="section" style="margin-bottom: 6px;">
+    <div style="display: flex; align-items: flex-start;">
+    <div style="width: 28%;"><div class="section-title" style="font-size: 16px; margin-top: 2px;">PRODUCT LIFECYCLE: Travel Series</div></div>
+    <div style="flex: 1; position: relative; height: 110px;">
+    <div class="post-it yellow" style="padding: 6px; width: 182px; height: 102px; font-size: 10px; line-height: 1.2; position: absolute; left: 32%; top: 5px;">
+    <ul style="margin: 0; padding-left: 2px;">
+    <li style="margin-bottom: 2px;">Launched 2020 with 5 titles</li>
+    <li style="margin-bottom: 2px;">53-title portfolio drives 40% of units</li>
+    <li style="margin-bottom: 2px;">Annual expansion: 5 titles</li>
+    </ul>
+    </div>
+
+    <div class="post-it yellow" style="padding: 6px; width: 182px; height: 102px; font-size: 10px; line-height: 1.2; position: absolute; left: 57%; top: 5px;">
+    <ul style="margin: 0; padding-left: 2px;">
+    <li style="margin-bottom: 2px;">Original titles -4% YoY</li>
+    <li style="margin-bottom: 2px;">Market share declined 43% → 40%</li>
+    <li style="margin-bottom: 2px;">Overall business +15%</li>
+    </ul>
+    </div>
+    </div>
+    </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Analysis Tools -->
+    <div class="section" style="margin-bottom: 6px;">
+    <div style="display: flex; align-items: flex-start;">
+    <div style="width: 28%;"><div class="section-title" style="font-size: 16px; margin-top: 2px;">ANALYSIS TOOLS</div></div>
+    <div style="flex: 1; position: relative; height: 110px;">
+    <div class="post-it blue" style="padding: 6px; width: 182px; height: 102px; font-size: 10px; line-height: 1.2; position: absolute; left: 32%; top: 5px;">
+    <ul style="margin: 0; padding-left: 2px;">
+    <li style="margin-bottom: 2px;">Shopify platform data</li>
+    <li style="margin-bottom: 2px;">Geographic segmentation</li>
+    <li style="margin-bottom: 2px;">Clickstream tracking</li>
+    </ul>
+    </div>
+
+    <div class="post-it blue" style="padding: 6px; width: 182px; height: 102px; font-size: 10px; line-height: 1.2; position: absolute; left: 57%; top: 5px;">
+    <ul style="margin: 0; padding-left: 2px;">
+    <li style="margin-bottom: 2px;">24% multi-item order rate</li>
+    <li style="margin-bottom: 2px;">Candles: 7% attach rate to books</li>
+    <li style="margin-bottom: 2px;">Traditional analytics missed these patterns</li>
+    </ul>
+    </div>
+    </div>
+    </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Key Insights -->
+    <div class="section" style="margin-bottom: 6px;">
+    <div style="display: flex; align-items: flex-start;">
+    <div style="width: 28%;"><div class="section-title color-purple" style="font-size: 16px; margin-top: 2px;">KEY INSIGHTS</div></div>
+    <div style="flex: 1; position: relative; height: 110px;">
+    <div class="post-it purple" style="padding: 6px; width: 182px; height: 102px; font-size: 10px; line-height: 1.2; position: absolute; left: 32%; top: 5px;">
+    <ul style="margin: 0; padding-left: 2px;">
+    <li style="margin-bottom: 2px;">24% multi-item order rate</li>
+    <li style="margin-bottom: 2px;">Candles: 7% attach rate to books</li>
+    <li style="margin-bottom: 2px;">Traditional analytics missed patterns</li>
+    </ul>
+    </div>
+
+    <div class="post-it purple" style="padding: 6px; width: 182px; height: 102px; font-size: 10px; line-height: 1.2; position: absolute; left: 57%; top: 5px;">
+    <ul style="margin: 0; padding-left: 2px;">
+    <li style="margin-bottom: 2px;">Consumer basket expansion signals</li>
+    <li style="margin-bottom: 2px;">SKU architecture doesn't support behavior</li>
+    </ul>
+    </div>
+    </div>
+    </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Strategic Choice - TWO separate post-its side by side -->
+    <div class="section" style="margin-bottom: 6px;">
+    <div style="display: flex; align-items: flex-start;">
+    <div style="width: 28%;"><div class="section-title" style="font-size: 16px; margin-top: 2px;">STRATEGIC CHOICE: Packaging & Assembly</div></div>
+    <div style="flex: 1; position: relative; height: 140px;">
+    <div style="position: absolute; left: 32%; font-weight: bold; text-align: center; font-size: 12px; width: 165px; top: 5px;">Factory Pre-packaging</div>
+    <div style="position: absolute; left: 57%; font-weight: bold; text-align: center; font-size: 12px; width: 165px; top: 5px;">Warehouse Assembly</div>
+
+    <div class="post-it pink" style="padding: 6px; width: 182px; height: 102px; font-size: 10px; line-height: 1.2; position: absolute; left: 32%; top: 30px;">
+    <ul style="margin: 0; padding-left: 2px;">
+    <li style="margin-bottom: 2px;">Pre-configured sets at print</li>
+    <li style="margin-bottom: 2px;">MOQ threshold unattainable</li>
+    <li style="margin-bottom: 2px;">Fixed SKU inventory allocation</li>
+    <li style="margin-bottom: 2px;">Carrying costs + SKU complexity</li>
+    </ul>
+    </div>
+
+    <div class="post-it green" style="padding: 6px; width: 182px; height: 102px; font-size: 10px; line-height: 1.2; position: absolute; left: 57%; top: 30px;">
+    <ul style="margin: 0; padding-left: 2px;">
+    <li style="margin-bottom: 2px;">Postponement assembly strategy</li>
+    <li style="margin-bottom: 2px;">Demand-driven configuration</li>
+    <li style="margin-bottom: 2px;">Consolidated inventory base</li>
+    <li style="margin-bottom: 2px;">5% incremental cost</li>
+    </ul>
+    </div>
+    </div>
+    </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Solution -->
+    <div class="section" style="margin-bottom: 6px;">
+    <div style="display: flex; align-items: flex-start;">
+    <div style="width: 28%;"><div class="section-title color-green" style="font-size: 16px; margin-top: 2px;">SOLUTION IMPLEMENTED</div></div>
+    <div style="flex: 1; position: relative; height: 110px;">
+    <div class="post-it blue" style="padding: 6px; width: 182px; height: 102px; font-size: 10px; line-height: 1.2; position: absolute; left: 32%; top: 5px;">
+    <ul style="margin: 0; padding-left: 2px;">
+    <li style="margin-bottom: 2px;">Source packaging components</li>
+    <li style="margin-bottom: 2px;">Ship to warehouse</li>
+    <li style="margin-bottom: 2px;">Bundle from existing inventory</li>
+    <li style="margin-bottom: 2px;">Demand-signal driven</li>
+    </ul>
+    </div>
+
+    <div class="post-it yellow" style="padding: 6px; width: 182px; height: 102px; font-size: 10px; line-height: 1.2; position: absolute; left: 57%; top: 5px;">
+    <ul style="margin: 0; padding-left: 2px;">
+    <li style="margin-bottom: 2px;">Best-seller combinations 2 or 3 titles</li>
+    <li style="margin-bottom: 2px;">Best-seller + candle pairings</li>
+    <li style="margin-bottom: 2px;">Storage location</li>
+    </ul>
+    </div>
+    </div>
+    </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Results -->
+    <div style="display: flex; gap: 10px; align-items: stretch;">
+    <div class="results-box" style="flex: 0 0 60%; max-width: 60%; padding: 6px 8px; margin: 0;">
+    <h3 style="margin: 0 0 4px 0; font-size: 14px;">RESULTS</h3>
+    <div class="results-item color-green" style="font-size: 11px;"><strong>Collection increased 6 points</strong></div>
+    <div style="margin-top: 6px; border-top: 2px solid #2196F3; padding-top: 4px;">
+    <div style="font-size: 11px; font-weight: bold; margin-bottom: 4px;">Maturity Evolution:</div>
+    <ul style="list-style: none; padding-left: 0; margin: 0;">
+    <li style="font-size: 10px; margin-bottom: 2px; padding-left: 2px; position: relative;">
+    <span style="position: absolute; left: 0;">•</span>Integrate AI demand pattern forecasting
+    </li>
+    <li style="font-size: 10px; margin-bottom: 2px; padding-left: 2px; position: relative;">
+    <span style="position: absolute; left: 0;">•</span>Incorporate economic and demographic data
+    </li>
+    <li style="font-size: 10px; margin-bottom: 2px; padding-left: 2px; position: relative;">
+    <span style="position: absolute; left: 0;">•</span>Editorial assessment of Travel series initial launch
+    </li>
+    <li style="font-size: 10px; margin-bottom: 2px; padding-left: 2px; position: relative;">
+    <span style="position: absolute; left: 0;">•</span>Multi-channel marketing activation
+    </li>
+    </ul>
+    </div>
+    </div>
+
+    <!-- Document link -->
+    <a href="/Shaping & Elevating Planning Maturity.docx" style="flex: 1; text-decoration: none; display: flex;" target="_blank">
+    <div style="background: #f5f5f5; padding: 10px; border: 2px dashed #666; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: background 0.3s; flex: 1; gap: 8px;" onmouseover="this.style.background='#e8e8e8'" onmouseout="this.style.background='#f5f5f5'">
+    <img src="/microsoft-word-logo-microsoft-icon-art-free-vector.png" alt="Word" style="width: 55px; height: 55px;">
+    <div style="color: #333; font-size: 12px; font-weight: bold; text-align: center;">Click on icon or Word doc to open</div>
+    </div>
+    </a>
+    </div>
+    </div>
+
+    <!-- Board 3: Executive Presence -->
+    <div class="whiteboard slide-right" id="board3">
+    <div class="metal-plate metal-plate-left" onclick="showBoard(1)">Inventory</div>
+    <div class="metal-plate metal-plate-center" onclick="showBoard(2)">Planning</div>
+    <div class="metal-plate metal-plate-right" onclick="showBoard(3)">Executive</div>
+    <div class="chalkboard-handle"></div>
+    <div class="board-header">Executive Presence & Strategic Communication</div>
+
+    <!-- Company Logos Header Row -->
+    <div style="display: flex; align-items: center; margin: 8px 0 4px 0;">
+    <div style="width: 28%;"></div>
+    <div style="flex: 1; position: relative; height: 30px;">
+    <div style="text-align: center; width: 182px; position: absolute; left: 5%; display: flex; align-items: center; justify-content: center; height: 30px; font-weight: bold; font-size: 14px; color: #000;">
+    ROYCE
+    </div>
+    <div style="text-align: center; width: 182px; position: absolute; left: 38%; display: flex; align-items: center; justify-content: center; height: 30px; font-weight: bold; font-size: 14px; color: #000;">
+    FANTASIA
+    </div>
+    <div style="text-align: center; width: 182px; position: absolute; left: 71%; display: flex; align-items: center; justify-content: center; height: 30px; font-weight: bold; font-size: 14px; color: #000;">
+    ASSOULINE
+    </div>
+    </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SECTION 1: Business Model -->
+    <div class="section" style="margin-bottom: 6px;">
+    <div style="display: flex; align-items: flex-start;">
+    <div style="width: 28%;"><div class="section-title" style="font-size: 16px; margin-top: 2px;">BUSINESS MODEL</div></div>
+    <div style="flex: 1; position: relative; height: 140px;">
+
+    <div class="post-it yellow" style="padding: 8px; width: 182px; height: 130px; font-size: 10px; line-height: 1.2; position: absolute; left: 5%; top: 5px;">
+    <ul style="margin: 0; padding-left: 2px;">
+    <li style="margin-bottom: 2px;">Product: Hosiery</li>
+    <li style="margin-bottom: 2px;">Portfolio: Branded + Private Label</li>
+    <li style="margin-bottom: 2px;">DIV: Kids, Ladies, Men</li>
+    <li style="margin-bottom: 2px;">Channel: Dept, Mass, Wholesale</li>
+    <li style="margin-bottom: 2px;">Price: $7.99 - $59.99</li>
+    </ul>
+    </div>
+
+    <div class="post-it purple" style="padding: 8px; width: 182px; height: 130px; font-size: 10px; line-height: 1.2; position: absolute; left: 38%; top: 5px;">
+    <ul style="margin: 0; padding-left: 2px;">
+    <li style="margin-bottom: 2px;">Product: Beauty, Accessories</li>
+    <li style="margin-bottom: 2px;">Portfolio: Branded + Private Label</li>
+    <li style="margin-bottom: 2px;">DIV: Kids, Ladies</li>
+    <li style="margin-bottom: 2px;">Channel: Dept, Mass, Wholesale</li>
+    <li style="margin-bottom: 2px;">Price: $2.99 - $249</li>
+    </ul>
+    </div>
+
+    <div class="post-it yellow" style="padding: 8px; width: 182px; height: 130px; font-size: 10px; line-height: 1.2; position: absolute; left: 71%; top: 5px;">
+    <ul style="margin: 0; padding-left: 2px;">
+    <li style="margin-bottom: 2px;">Product: Books, Library Accessories</li>
+    <li style="margin-bottom: 2px;">Portfolio: -</li>
+    <li style="margin-bottom: 2px;">DIV: -</li>
+    <li style="margin-bottom: 2px;">Channel: Ecom, Retail, Dept, Specialty</li>
+    <li style="margin-bottom: 2px;">Price: $95 - $2,500</li>
+    </ul>
+    </div>
+    </div>
+    </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SECTION 2: Technology -->
+    <div class="section" style="margin-bottom: 6px;">
+    <div style="display: flex; align-items: flex-start;">
+    <div style="width: 28%;"><div class="section-title" style="font-size: 16px; margin-top: 2px;">TECHNOLOGY</div></div>
+    <div style="flex: 1; position: relative; height: 140px;">
+
+    <div class="post-it pink" style="padding: 8px; width: 182px; height: 130px; font-size: 10px; line-height: 1.2; position: absolute; left: 5%; top: 5px;">
+    <ul style="margin: 0; padding-left: 2px;">
+    <li style="margin-bottom: 2px;"><strong style="font-size: 11px;">TOOL:</strong> Excel & XLOOKUP</li>
+    <li style="margin-bottom: 2px;"><strong style="font-size: 11px;">FORECASTING:</strong> Demand Planning Solution</li>
+    <li style="margin-bottom: 2px;"><strong style="font-size: 11px;">ERP:</strong> Envision</li>
+    </ul>
+    </div>
+
+    <div class="post-it blue" style="padding: 8px; width: 182px; height: 130px; font-size: 10px; line-height: 1.2; position: absolute; left: 38%; top: 5px;">
+    <ul style="margin: 0; padding-left: 2px;">
+    <li style="margin-bottom: 2px;"><strong style="font-size: 11px;">TOOL:</strong> Excel & XLOOKUP</li>
+    <li style="margin-bottom: 2px;"><strong style="font-size: 11px;">FORECASTING:</strong> Custom</li>
+    <li style="margin-bottom: 2px;"><strong style="font-size: 11px;">ERP:</strong> Envision</li>
+    </ul>
+    </div>
+
+    <div class="post-it green" style="padding: 8px; width: 182px; height: 130px; font-size: 10px; line-height: 1.2; position: absolute; left: 64%; top: 5px;">
+    <ul style="margin: 0; padding-left: 2px;">
+    <li style="margin-bottom: 2px;"><strong style="font-size: 11px;">TOOLS:</strong> Excel & Power BI</li>
+    <li style="margin-bottom: 2px;"><strong style="font-size: 11px;">FORECASTING:</strong> NetSuite Demand Planning</li>
+    <li style="margin-bottom: 2px;"><strong style="font-size: 11px;">ERP:</strong> Oracle NetSuite</li>
+    <li style="margin-bottom: 2px;"><strong style="font-size: 11px;">APIs:</strong> External data collection</li>
+    </ul>
+    </div>
+
+    <div class="post-it green" style="padding: 8px; width: 182px; height: 130px; font-size: 10px; line-height: 1.2; position: absolute; left: 78%; top: 5px;">
+    <ul style="margin: 0; padding-left: 2px;">
+    <li style="margin-bottom: 2px;"><strong style="font-size: 11px;">DATABASE:</strong> SQL</li>
+    <li style="margin-bottom: 2px;"><strong style="font-size: 11px;">METHODS:</strong> Time series, ARIMA, pattern forecasting</li>
+    <li style="margin-bottom: 2px;"><strong style="font-size: 11px;">AUTOMATION:</strong> n8n workflows with MCP multi-agents</li>
+    <li style="margin-bottom: 2px;"><strong style="font-size: 11px;">AI PLATFORMS:</strong> Claude, Julius, OpenAI</li>
+    </ul>
+    </div>
+    </div>
+    </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SECTION 3: Strategic Cadence -->
+    <div class="section" style="margin-bottom: 6px;">
+    <div style="display: flex; align-items: flex-start;">
+    <div style="width: 28%;"><div class="section-title color-purple" style="font-size: 16px; margin-top: 2px;">OPERATIONAL FOUNDATION</div></div>
+    <div style="flex: 1; position: relative; height: 140px;">
+
+    <div class="post-it blue" style="padding: 8px; width: 165px; height: 130px; font-size: 10px; line-height: 1.2; position: absolute; left: 1%; top: 5px;">
+    <div class="post-it-title" style="font-size: 11px; margin-bottom: 2px; font-weight: bold;">BASELINE</div>
+    <div style="margin: 0 0 4px 2px;">No structured review process</div>
+    <div class="post-it-title" style="font-size: 11px; margin: 4px 0 2px 0; font-weight: bold;">ENGAGEMENT 2-12</div>
+    <div style="margin: 0 0 0 2px;">Started with core roles and senior leaders. Fostered discussions for collective priorities.</div>
+    </div>
+
+    <div class="post-it purple" style="padding: 8px; width: 165px; height: 130px; font-size: 10px; line-height: 1.2; position: absolute; left: 13%; top: 5px;">
+    <div class="post-it-title" style="font-size: 11px; margin-bottom: 2px; font-weight: bold;">FRAMEWORK</div>
+    <div style="margin: 0 0 0 2px;">Began with efficiency tracking. Expanded to plans and indicators. Integrated opportunities strategies.</div>
+    </div>
+
+    <div class="post-it pink" style="padding: 8px; width: 165px; height: 130px; font-size: 10px; line-height: 1.2; position: absolute; left: 38%; top: 5px;">
+    <div class="post-it-title" style="font-size: 11px; margin-bottom: 2px; font-weight: bold;">BASELINE</div>
+    <div style="margin: 0 0 4px 2px;">No structured review process</div>
+    <div class="post-it-title" style="font-size: 11px; margin: 4px 0 2px 0; font-weight: bold;">ENGAGEMENT 2-6</div>
+    <div style="margin: 0 0 0 2px;">Aligned on projections</div>
+    </div>
+
+    <div class="post-it blue" style="padding: 8px; width: 165px; height: 130px; font-size: 10px; line-height: 1.2; position: absolute; left: 50%; top: 5px;">
+    <div class="post-it-title" style="font-size: 11px; margin-bottom: 2px; font-weight: bold;">FRAMEWORK</div>
+    <div style="margin: 0 0 0 2px;">Initiated with tracking fundamentals. Layered in performance metrics & analysis. Enhanced with supply chain resilience.</div>
+    </div>
+
+    <div class="post-it purple" style="padding: 8px; width: 165px; height: 130px; font-size: 10px; line-height: 1.2; position: absolute; left: 71%; top: 5px;">
+    <div class="post-it-title" style="font-size: 11px; margin-bottom: 2px; font-weight: bold;">BASELINE</div>
+    <div style="margin: 0 0 4px 2px;">No structured review process</div>
+    <div class="post-it-title" style="font-size: 11px; margin: 4px 0 2px 0; font-weight: bold;">ENGAGEMENT 2-8</div>
+    <div style="margin: 0 0 0 2px;">Engaged leaders and non-leaders. Demonstrated relevance for buy-in.</div>
+    </div>
+
+    <div class="post-it yellow" style="padding: 8px; width: 165px; height: 130px; font-size: 10px; line-height: 1.2; position: absolute; left: 83%; top: 5px;">
+    <div class="post-it-title" style="font-size: 11px; margin-bottom: 2px; font-weight: bold;">FRAMEWORK</div>
+    <div style="margin: 0 0 0 2px;">Started with essential basics. Progressed to planning & opportunities. Enriched with future-oriented strategies.</div>
+    </div>
+    </div>
+    </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SECTION 4: Strategic Impact -->
+    <div class="section" style="margin-bottom: 6px;">
+    <div style="display: flex; align-items: flex-start;">
+    <div style="width: 28%;"><div class="section-title color-green" style="font-size: 16px; margin-top: 2px;">ORGANIZATIONAL IMPACT</div></div>
+    <div style="flex: 1; position: relative; height: 140px;">
+
+    <div class="post-it yellow" style="padding: 8px; width: 165px; height: 130px; font-size: 10px; line-height: 1.2; position: absolute; left: 1%; top: 5px;">
+    <div class="post-it-title" style="font-size: 11px; margin-bottom: 3px; font-weight: bold;">NARRATIVE</div>
+    <ul style="margin: 0; padding-left: 2px;">
+    <li style="margin-bottom: 2px;">Delivered enterprise/channel views with sales outlooks</li>
+    <li style="margin-bottom: 2px;">Conducted reviews for operational excellence</li>
+    <li style="margin-bottom: 2px;">Enabled data-driven direction amid complexity</li>
+    </ul>
+    </div>
+
+    <div class="post-it green" style="padding: 8px; width: 165px; height: 130px; font-size: 10px; line-height: 1.2; position: absolute; left: 13%; top: 5px;">
+    <div class="post-it-title" style="font-size: 11px; margin-bottom: 3px; font-weight: bold;">OUTCOMES</div>
+    <ul style="margin: 0; padding-left: 2px;">
+    <li style="margin-bottom: 2px;">Delivered actionable, high-value information</li>
+    <li style="margin-bottom: 2px;">Escalated challenges for resolution</li>
+    <li style="margin-bottom: 2px;">Introduced innovative solutions</li>
+    </ul>
+    </div>
+
+    <div class="post-it pink" style="padding: 8px; width: 165px; height: 130px; font-size: 10px; line-height: 1.2; position: absolute; left: 38%; top: 5px;">
+    <div class="post-it-title" style="font-size: 11px; margin-bottom: 2px; font-weight: bold;">NARRATIVE</div>
+    <div style="margin: 0 0 0 2px;">Crafted insights by channel and sales. Highlighted operational health indicators. Transformed data into executive direction.</div>
+    </div>
+
+    <div class="post-it yellow" style="padding: 8px; width: 165px; height: 130px; font-size: 10px; line-height: 1.2; position: absolute; left: 50%; top: 5px;">
+    <div class="post-it-title" style="font-size: 11px; margin-bottom: 2px; font-weight: bold;">OUTCOMES</div>
+    <div style="margin: 0 0 0 2px;">Validated insights through precision. Elevated issues for collaborative fixes. Promoted evidence-based action</div>
+    </div>
+
+    <div class="post-it green" style="padding: 8px; width: 165px; height: 130px; font-size: 10px; line-height: 1.2; position: absolute; left: 71%; top: 5px;">
+    <div class="post-it-title" style="font-size: 11px; margin-bottom: 2px; font-weight: bold;">NARRATIVE</div>
+    <div style="margin: 0 0 0 2px;">Wove views with sales forecasts. Drove success through education. Delivered guiding narratives.</div>
+    </div>
+
+    <div class="post-it blue" style="padding: 8px; width: 165px; height: 130px; font-size: 10px; line-height: 1.2; position: absolute; left: 83%; top: 5px;">
+    <div class="post-it-title" style="font-size: 11px; margin-bottom: 2px; font-weight: bold;">OUTCOMES</div>
+    <div style="margin: 0 0 0 2px;">Provided reliable, insightful data. Channeled challenges to solutions. Bridged gaps with persuasive recommendations.</div>
+    </div>
+
+    </div>
+    </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Results -->
+    <div style="display: flex; gap: 10px; align-items: stretch;">
+    <div class="results-box" style="flex: 0 0 68%; max-width: 68%; padding: 6px 8px; margin: 0;">
+    <h3 style="margin: 0 0 4px 0; font-size: 14px;">FOUNDATION</h3>
+    <div class="results-item" style="font-size: 10px; line-height: 1.4;">
+    Tools that took years to learn or were expensive now sit in everyone's hands. Tasks that consumed weeks compress into hours. People should reach for the highest level and quality should rise with it. People need to think differently about what is possible.
+    </div>
+    <div class="results-item" style="font-size: 10px; line-height: 1.4; margin-top: 4px;">
+    For years, limitations were accepted as reality. Boundaries went unchallenged because the tools didn't exist to push them. Now they do. The question shifts from "can this be done?" to "what stops us from doing it?"
+    </div>
+    <div class="results-item" style="font-size: 10px; line-height: 1.4; margin-top: 4px;">
+    Problems demand solutions, not complaints. Take smart risks without fear - everything here can be solved. If I don't have the answer, I will find someone who knows.
+    </div>
+    <div class="results-item" style="font-size: 10px; line-height: 1.4; margin-top: 4px;">
+    Perfection on the first attempt isn't the goal. Iteration is. Failure teaches more than caution.
+    </div>
+    </div>
+
+    <!-- Document link -->
+    <a href="/Executive Presebce & Strategic Communication.2.docx" style="flex: 1; text-decoration: none; display: flex;" target="_blank">
+    <div style="background: #f5f5f5; padding: 8px; border: 2px dashed #666; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: background 0.3s; flex: 1; gap: 6px;" onmouseover="this.style.background='#e8e8e8'" onmouseout="this.style.background='#f5f5f5'">
+    <img src="/microsoft-word-logo-microsoft-icon-art-free-vector.png" alt="Word" style="width: 50px; height: 50px;">
+    <div style="color: #333; font-size: 11px; font-weight: bold; text-align: center;">Click on icon or Word doc to open</div>
+    </div>
+    </a>
+    </div>
+    </div>
+    </div>
+
+
+    <script>
+    let currentBoard = 1;
+
+    function showBoard(boardNum) {
+    const boards = document.querySelectorAll('.whiteboard');
+
+    // Determine slide direction
+    boards.forEach((board, index) => {
+    const boardIndex = index + 1;
+    board.classList.remove('active', 'slide-left', 'slide-right');
+
+    if (boardIndex === boardNum) {
+    board.classList.add('active');
+    } else if (boardIndex < boardNum) {
+    board.classList.add('slide-left');
+    } else {
+    board.classList.add('slide-right');
+    }
+    });
+
+    currentBoard = boardNum;
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' && currentBoard < 3) {
+    showBoard(currentBoard + 1);
+    } else if (e.key === 'ArrowLeft' && currentBoard > 1) {
+    showBoard(currentBoard - 1);
+    }
+    });
+    </script>
+	<!-- Floating PDF button -->
+<a href="/Planning.pdf" class="pdf-fab" target="_blank" rel="noopener" aria-label="Open Planning PDF">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+    <path d="M6 2h7l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V7h3.5L13 3.5zM8.6 15.9c.6.2 1.5.1 2.4-.3.8-.4 1.5-1 2-1.8.5-.8.8-1.6.8-2.3 0-.8-.3-1.3-.8-1.6-.5-.3-1.2-.3-2 .1-.8.4-1.5 1-2 1.8-.6.9-1 1.8-1 2.6 0 .6.2 1 .6 1.3.2.1.4.2.6.2zm.6-1.6c-.2-.1-.2-.3-.2-.5 0-.5.3-1.2.7-1.8.4-.6.9-1 .1-1.3.3-.1.4-.1.5 0 .2.1.2.3.2.5 0 .5-.3 1.2-.7 1.8-.4.6-.9 1-.1 1.3-.3.1-.4.1-.5 0z"/>
+  </svg>
+</a>
+
+<style>
+  .pdf-fab {
+    position: fixed; right: 24px; bottom: 24px;
+    width: 56px; height: 56px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #e53935; color: #fff; border-radius: 50%;
+    text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+    z-index: 9999;
+  }
+  .pdf-fab:hover { filter: brightness(1.05); transform: scale(1.03); }
+  .pdf-fab svg { fill: #fff; }
+</style>	
+</body>
+</html>
